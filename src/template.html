@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bite Left</title>
+<link rel="icon" href="data:image/svg+xml;base64,{{favicon}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- VORSCHAU: vor dem Livegang Figtree lokal einbinden (keine Verbindung zu Google Fonts) -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  locker, mit Humor, per du; Rechtstexte ruhig und sachlich
+   IDEA   der Kassenbon: Seiten wie Bon-Papier mit Zackenkante, Biss links oben
+   PICTURE Handy mit „Mein Vorrat", ein Bon wird gerade eingelesen
+   COLOUR wie die App: helles Grau-Grün #f1f4ef, weiße Karten, Grün #2c6a4c nur als Akzent (Buttons, Logo), Hellgrün #dcebe2; kein Gelb, keine großen dunkelgrünen Flächen
+   TYPE   wie die App: Bricolage Grotesque 800 für Titel, Figtree für Text; LAYOUT Bänder volle Breite, Inhalt max. 1140px */
+:root{color-scheme:light dark;
+  --brand:light-dark(#2c6a4c,#6fc39a);--brand-d:light-dark(#1f4d37,#8fd3b0);--brand-fg:light-dark(#ffffff,#0d1d15);--ink0:#18221d;--logo:light-dark(#2c6a4c,#6fc39a);
+  --bg:light-dark(#f1f4ef,#111714);--paper:light-dark(#ffffff,#1a221e);--ink:light-dark(#18221d,#e6ede8);
+  --muted:light-dark(#5d6b63,#9aa9a0);--line:light-dark(#d9e0d9,#2c3731);--accent:light-dark(#2c6a4c,#6fc39a);
+  --soft:light-dark(#dcebe2,#1f3a2c);--chip:light-dark(#dcebe2,#1f3a2c);--chip-fg:light-dark(#1f4d37,#a9e0c3);
+  --shadow:0 1px 2px rgb(24 34 29 / .08),0 4px 14px rgb(24 34 29 / .06);
+  --todo-bg:light-dark(#eceef3,#262a33);--todo-fg:light-dark(#3d4452,#c9cfdb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(36px,5.4vw,56px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:19px;font-weight:800}
+p{margin:0 0 1em}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(48px,7vw,96px) 0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* Vorschau-Leiste */
+.preview{background:var(--todo-bg);color:var(--todo-fg);font-size:14px}
+.preview .wrap{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding-block:8px}
+.preview details{flex:1 1 260px}.preview summary{cursor:pointer;font-weight:600}
+.preview ul{margin:6px 0 4px;padding-left:20px}
+.todo{background:var(--todo-bg);color:var(--todo-fg);border:1px dashed currentColor;border-radius:6px;padding:0 7px;font-weight:600;white-space:nowrap}
+
+/* Kopf */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.brand{display:flex;align-items:center;color:var(--ink);text-decoration:none}
+.bl-logo{height:30px;width:auto;display:block}
+.bl-sym{fill:var(--logo)}.bl-word{fill:var(--ink)}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 12px;border-radius:10px}
+nav a:hover{background:var(--line)}
+nav .cta{background:var(--brand);color:var(--brand-fg)}nav .cta:hover{background:var(--brand-d)}
+
+/* Hero */
+.hero{background:var(--bg);color:var(--ink);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(40px,6vw,80px)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);max-width:34em;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;font:inherit;font-weight:800;border:0;cursor:pointer;text-decoration:none}
+.btn.light{background:var(--brand);color:var(--brand-fg)}.btn.light:hover{background:var(--brand-d)}
+.btn.ghost{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line),var(--shadow)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.small{font-size:14px;color:var(--muted)}.hero .small{color:var(--muted);margin-top:14px}
+
+/* Bild: Handy + Bon */
+.scene{position:relative;height:clamp(440px,48vw,560px)}
+.phone{position:absolute;right:0;top:0;bottom:0;width:min(290px,72%);margin:auto 0;height:min(100%,560px);background:#0d1310;border-radius:42px;padding:12px;box-shadow:0 30px 60px -24px rgba(24,34,29,.45),inset 0 0 0 2px #2b3530}
+.screen{height:100%;background:#f1f4ef;border-radius:31px;overflow:hidden;color:var(--ink0);display:flex;flex-direction:column}
+.sbar{display:flex;justify-content:space-between;font-size:11px;font-weight:600;padding:10px 20px 2px}
+.apphead{display:flex;align-items:center;gap:8px;padding:8px 16px 10px}
+.apphead svg{height:18px;width:auto}.apphead .bl-sym{fill:#2c6a4c}.apphead .bl-word{fill:#18221d}
+.apptitle{font-weight:800;font-size:20px;padding:0 16px 8px}
+.items{list-style:none;margin:0;padding:0 10px;display:grid;gap:7px}
+.items li{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:7px 10px;font-size:14px;font-weight:600;box-shadow:0 1px 0 #e3e7df}
+.items img{width:34px;height:34px}
+.items small{display:block;font-weight:400;color:#5d6b63;font-size:12px}
+.pill{font-size:11.5px;font-weight:800;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.p-red{background:#fde2d6;color:#9a3412}.p-yel{background:#fbefb8;color:#6b4e00}.p-grn{background:#dcefe3;color:#1f4d37}
+.tabs{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);font-size:10.5px;text-align:center;padding:8px 6px 14px;border-top:1px solid #e3e7df;background:#fff;color:#5d6b63}
+.tabs b{color:#2c6a4c}
+.receipt{position:absolute;left:0;top:9%;width:min(190px,46%);background:#fff;color:#3a4540;padding:30px 16px 26px;font:12.5px/1.75 ui-monospace,"Cascadia Mono",Consolas,monospace;transform:rotate(-7deg);filter:drop-shadow(0 14px 20px rgba(24,34,29,.22));
+  clip-path:polygon(34% 0,100% 0,100% calc(100% - 9px),94% 100%,88% calc(100% - 9px),82% 100%,76% calc(100% - 9px),70% 100%,64% calc(100% - 9px),58% 100%,52% calc(100% - 9px),46% 100%,40% calc(100% - 9px),34% 100%,28% calc(100% - 9px),22% 100%,16% calc(100% - 9px),10% 100%,4% calc(100% - 9px),0 100%,0 22%,9% 20%,17% 14%,22% 9%,26% 4%);animation:feed 5s ease-in-out infinite}
+.receipt b{display:block;text-align:center;letter-spacing:.08em;margin-bottom:6px;color:#18221d}
+.receipt div{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+.receipt .sum{border-top:1px dashed #9aa5a0;margin-top:6px;padding-top:4px;font-weight:700;color:#18221d}
+.scan{position:absolute;left:0;right:0;height:3px;background:#2c6a4c;box-shadow:0 0 12px 2px rgba(44,106,76,.45);animation:scan 2.6s ease-in-out infinite}
+@keyframes scan{0%,100%{top:16%}50%{top:88%}}
+@keyframes feed{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(-6deg) translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.receipt,.scan{animation:none}.scan{top:52%}html{scroll-behavior:auto}}
+
+
+/* So geht's: als Bon */
+.steps{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.bon{background:var(--paper);border-radius:14px 14px 0 0;padding:28px clamp(18px,3vw,34px) 34px;filter:drop-shadow(0 2px 6px rgb(24 34 29 / .08));position:relative}
+.bon::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:var(--paper);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%}
+.bon ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.bon li{counter-increment:s;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.bon li:last-child{border-bottom:0}
+.bon li::before{content:counter(s);grid-row:span 2;width:40px;height:40px;border-radius:12px;background:var(--chip);color:var(--chip-fg);display:grid;place-items:center;font-weight:800;font-size:18px}
+.bon li b{font-size:18px}.bon li span{color:var(--muted)}
+
+/* Funktionen */
+.alt{background:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.card{background:var(--bg);border-radius:16px;padding:22px;border:1px solid var(--line)}
+.card img{width:44px;height:44px;margin-bottom:8px}
+.card p{color:var(--muted);margin:0}
+
+/* Versprechen */
+.promise{background:var(--soft);color:var(--ink)}
+.plist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:20px}
+.plist b{display:block;font-size:19px;margin-bottom:4px;color:var(--chip-fg)}
+.plist p{color:var(--ink);opacity:.85;margin:0}
+
+/* FAQ */
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-weight:800;font-size:18px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--accent);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--muted)}
+
+/* Warteliste */
+.wait{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+form{background:var(--bg);border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;gap:14px;border:1px solid var(--line)}
+label{font-weight:600}
+input[type=email]{width:100%;min-height:50px;font:inherit;font-size:16px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+input[type=email]:focus{border-color:var(--accent);outline:none}
+.check{display:grid;grid-template-columns:24px 1fr;gap:10px;font-weight:400;font-size:14.5px;color:var(--muted);align-items:start}
+.check input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--brand)}
+form .btn{background:var(--brand);color:var(--brand-fg)}form .btn:hover{background:var(--brand-d)}
+.msg{font-size:14.5px;border-radius:12px;padding:10px 14px;display:none}
+.msg.on{display:block}.msg.err{background:light-dark(#fde2e0,#4a1f1c);color:light-dark(#b3261e,#ffb4ab)}.msg.ok{background:var(--todo-bg);color:var(--todo-fg)}
+
+/* Rechtstexte */
+.legal{max-width:780px;padding-block:clamp(36px,5vw,64px)}
+.legal h1{font-size:clamp(32px,4.4vw,44px)}
+.legal h2{font-size:22px;margin-top:2em}
+.legal h3{font-size:17px;margin-top:1.4em}
+.legal ul{padding-left:22px}.legal li{margin-bottom:.35em}
+.legal address{font-style:normal;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:1em}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:1em 0}
+.box ul{margin:0}
+
+/* Fuß */
+footer{background:var(--paper);color:var(--muted);border-top:1px solid var(--line);padding:40px 0 48px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:flex-start}
+
+footer nav{margin:0}footer nav a{color:var(--ink);font-weight:400;padding:10px 8px}
+footer nav a:hover{background:var(--bg)}
+
+[data-view]{display:none}[data-view].on{display:block}
+
+@media(max-width:860px){
+  .hero .wrap,.steps,.wait{grid-template-columns:minmax(0,1fr)}
+  .grid,.plist{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .scene{height:480px;max-width:460px;width:100%;margin:0 auto}
+}
+@media(max-width:600px){
+  header nav a:not(.cta){display:none}
+  .grid,.plist{grid-template-columns:minmax(0,1fr)}
+  .scene{height:440px}
+  .receipt{width:150px;font-size:11px;padding:24px 12px 22px}
+  .phone{width:230px;right:0}
+  .items li{font-size:13px;padding:6px 8px;grid-template-columns:28px 1fr auto;gap:8px}.items img{width:28px;height:28px}
+}
+</style>
+</head>
+<body>
+
+<div class="preview" role="note">
+  <div class="wrap">
+    <span><b>Interne Vorschau</b> für Clemens &amp; Dome. Nicht öffentlich, für Suchmaschinen gesperrt.</span>
+    <details>
+      <summary>Offene Punkte vor dem Livegang (<span id="todoCount">8</span>)</summary>
+      <ul id="todoList">
+        <li>Kontakt-E-Mail festlegen (z. B. hallo@biteleft.de) und einrichten</li>
+        <li>Zweiten schnellen Kontaktweg festlegen (Kontaktformular oder Telefon)</li>
+        <li>Anbieter für die Warteliste wählen (Double-Opt-in-Mails) und anschließen</li>
+        <li>Hosting für biteleft.de festlegen (Vorschlag: Firebase Hosting, Frankfurt/EU)</li>
+        <li>Schrift Figtree lokal einbinden (in der Vorschau noch über Google Fonts)</li>
+        <li>Nach der Eintragung der UG: „i. G.“ streichen, HRB-Nummer und Registergericht ergänzen, ggf. USt-IdNr.</li>
+        <li>Store-Links ergänzen, sobald die App in den Stores ist</li>
+        <li>Rechtstexte gegen Generator (z. B. eRecht24) abgleichen oder anwaltlich prüfen lassen</li>
+      </ul>
+    </details>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#start" aria-label="Bite Left, zur Startseite">{{logo}}</a>
+    <nav aria-label="Hauptnavigation">
+      <a href="#start" data-go="so-gehts">So geht's</a>
+      <a href="#start" data-go="funktionen">Funktionen</a>
+      <a href="#start" data-go="fragen">Fragen</a>
+      <a class="cta" href="#start" data-go="warteliste">Warteliste</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ===================== START ===================== -->
+<div data-view="start">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Weißt du, was noch im Kühlschrank ist? <em>Bite Left schon.</em></h1>
+        <p class="lead">Kassenbon fotografieren, fertig: Alles landet in deinem Vorrat, mit Ablaufdatum. Bite Left sagt dir, was bald weg muss, was auf die Einkaufsliste gehört und was du daraus kochen kannst. Weniger wegwerfen, weniger doppelt kaufen, mehr Geld übrig.</p>
+        <div class="row">
+          <a class="btn light" href="#start" data-go="warteliste">Auf die Warteliste</a>
+          <a class="btn ghost" href="#start" data-go="so-gehts">So geht's</a>
+        </div>
+        <p class="small">Bald für Android und iPhone. Einkaufsliste und Haushalt sind kostenlos.</p>
+      </div>
+      <div class="scene" role="img" aria-label="Ein Kassenbon wird eingelesen, daneben zeigt das Handy den Vorrat mit Ablaufdaten.">
+        <div class="phone">
+          <div class="screen">
+            <div class="sbar"><span>9:41</span><span>● ● ●</span></div>
+            <div class="apphead">{{logo}}</div>
+            <div class="apptitle">Mein Vorrat</div>
+            <ul class="items">
+              <li><img src="data:image/svg+xml;base64,{{icon:joghurt}}" alt=""><span>Joghurt<small>Kühlschrank</small></span><span class="pill p-red">heute</span></li>
+              <li><img src="data:image/svg+xml;base64,{{icon:milch}}" alt=""><span>Milch<small>Kühlschrank</small></span><span class="pill p-yel">2 Tage</span></li>
+              <li><img src="data:image/svg+xml;base64,{{icon:tomate}}" alt=""><span>Tomaten<small>Obstschale</small></span><span class="pill p-yel">3 Tage</span></li>
+              <li><img src="data:image/svg+xml;base64,{{icon:karotte}}" alt=""><span>Karotten<small>Kühlschrank</small></span><span class="pill p-grn">9 Tage</span></li>
+              <li><img src="data:image/svg+xml;base64,{{icon:eier}}" alt=""><span>Eier<small>Kühlschrank</small></span><span class="pill p-grn">14 Tage</span></li>
+              <li><img src="data:image/svg+xml;base64,{{icon:kaese}}" alt=""><span>Gouda<small>Kühlschrank</small></span><span class="pill p-grn">18 Tage</span></li>
+            </ul>
+            <div class="tabs"><b>Vorrat</b><span>Liste</span><span>Rezepte</span><span>Ausgaben</span></div>
+          </div>
+        </div>
+        <div class="receipt" aria-hidden="true">
+          <b>MARKT</b>
+          <div><span>JOGHURT</span><span>0,79</span></div>
+          <div><span>MILCH 1,5%</span><span>1,09</span></div>
+          <div><span>TOMATEN</span><span>1,99</span></div>
+          <div><span>KAROTTEN</span><span>0,89</span></div>
+          <div><span>EIER 10ST</span><span>2,49</span></div>
+          <div class="sum"><span>SUMME</span><span>7,25</span></div>
+          <span class="scan"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="band" id="so-gehts">
+    <div class="wrap steps">
+      <div>
+        <h2>Drei Schritte. Kein Abtippen.</h2>
+        <p>Die meisten Vorrats-Apps scheitern am Eintragen. Bei Bite Left macht das der Kassenbon für dich. Du prüfst kurz, tippst auf Übernehmen, und dein Vorrat ist aktuell.</p>
+        <p class="small">Das Foto bleibt auf deinem Handy. Gelesen wird es direkt dort.</p>
+      </div>
+      <div class="bon">
+        <ol>
+          <li><b>Einkaufen wie immer</b><span>Mit deiner Einkaufsliste, allein oder gemeinsam mit deinem Haushalt.</span></li>
+          <li><b>Bon fotografieren</b><span>Alle Produkte kommen mit Menge und geschätztem Ablaufdatum in den Vorrat. Was du gekauft hast, verschwindet automatisch von deiner Einkaufsliste.</span></li>
+          <li><b>Rechtzeitig aufessen</b><span>Bite Left erinnert dich an alles, was bald abläuft, und schlägt Rezepte mit genau diesen Zutaten vor.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="funktionen">
+    <div class="wrap">
+      <h2>Alles, was in deiner Küche passiert</h2>
+      <div class="grid">
+        <div class="card"><img src="data:image/svg+xml;base64,{{icon:kaese}}" alt=""><h3>Vorrat mit Ablaufdaten</h3><p>Sortiert nach Kühlschrank, Tiefkühler und Schrank. Was bald abläuft, steht oben.</p></div>
+        <div class="card"><img src="data:image/svg+xml;base64,{{icon:einkaufswagen}}" alt=""><h3>Einkaufsliste für dich oder alle</h3><p>Allein nutzen oder mit dem ganzen Haushalt teilen, live auf allen Handys. Kostenlos, ohne Mitgliederlimit.</p></div>
+        <div class="card"><img src="data:image/svg+xml;base64,{{icon:tomate}}" alt=""><h3>Rezepte aus dem Vorrat</h3><p>Ideen, die das verwerten, was du schon hast. Zuerst das, was weg muss.</p></div>
+        <div class="card"><img src="data:image/svg+xml;base64,{{icon:brot}}" alt=""><h3>Ausgaben im Blick</h3><p>Was du pro Monat ausgibst und welche Preise gestiegen sind, direkt aus deinen Bons.</p></div>
+        <div class="card"><img src="data:image/svg+xml;base64,{{icon:milch}}" alt=""><h3>Einfach sagen</h3><p>„Milch ist leer, noch vier Eier": Bite Left trägt es per Spracheingabe richtig ein.</p></div>
+        <div class="card"><img src="data:image/svg+xml;base64,{{icon:ravioli-dose}}" alt=""><h3>Barcode scannen</h3><p>Packung scannen, und das Produkt landet im Vorrat oder auf dem Einkaufszettel. Praktisch für alles ohne Bon.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band promise">
+    <div class="wrap">
+      <h2>Deine Küche geht nur dich etwas an</h2>
+      <div class="plist">
+        <div><b>Fotos bleiben bei dir</b><p>Kassenbons werden auf deinem Handy gelesen. Hochgeladen werden nur die Artikelzeilen als Text.</p></div>
+        <div><b>Keine Tracker</b><p>Keine Werbe- oder Analyse-Cookies, weder in der App noch auf dieser Seite.</p></div>
+        <div><b>Server in der EU</b><p>Liste und Vorrat liegen in Rechenzentren in der EU und sind nur für deinen Haushalt sichtbar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="fragen">
+    <div class="wrap"><div class="faq">
+      <h2>Fragen</h2>
+      <details><summary>Wann kommt Bite Left?</summary><p>Wir starten in den App-Stores, sobald unsere Firma eingetragen ist. Wer auf der Warteliste steht, erfährt es zuerst.</p></details>
+      <details><summary>Was kostet die App?</summary><p>Einkaufsliste, Vorrat und der gemeinsame Haushalt sind kostenlos. Später wird es ein optionales Premium-Abo für Extras geben, monatlich kündbar.</p></details>
+      <details><summary>Funktioniert das mit jedem Kassenbon?</summary><p>Mit den üblichen Bons aus Supermarkt und Discounter, ja. Vor dem Übernehmen siehst du alle erkannten Artikel und kannst Namen, Mengen und Preise korrigieren.</p></details>
+      <details><summary>Woher kennt die App die Ablaufdaten?</summary><p>Bite Left schätzt sie aus typischen Haltbarkeiten pro Lebensmittel. Du kannst jedes Datum anpassen, zum Beispiel wenn du etwas einfrierst.</p></details>
+      <details><summary>Kann ich die App mit meiner Familie teilen?</summary><p>Ja. Lade deinen Haushalt per Link ein. Alle sehen dieselbe Liste und denselben Vorrat.</p></details>
+      <details><summary>Wie lösche ich meine Daten?</summary><p>Direkt in der App unter „Konto &amp; Haushalt“. Alles Weitere steht auf der Seite <a href="#konto-loeschen">Konto löschen</a>.</p></details>
+    </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="warteliste">
+    <div class="wrap wait">
+      <div>
+        <h2>Sei dabei, wenn's losgeht</h2>
+        <p>Trag dich ein, und wir schreiben dir einmal, wenn Bite Left in den Stores ist. Kein Newsletter-Dauerfeuer, versprochen.</p>
+        <p class="small">Du bekommst zuerst eine Mail mit einem Bestätigungslink. Erst danach stehst du auf der Liste.</p>
+      </div>
+      <form id="waitForm" novalidate>
+        <label for="mail">Deine E-Mail-Adresse</label>
+        <input type="email" id="mail" autocomplete="email" placeholder="name@beispiel.de" required>
+        <label class="check"><input type="checkbox" id="consent"><span>Ich möchte per E-Mail informiert werden, wenn Bite Left startet. Die Einwilligung kann ich jederzeit widerrufen. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>.</span></label>
+        <button class="btn" type="submit">Eintragen</button>
+        <p class="msg" id="formMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== IMPRESSUM ===================== -->
+<div data-view="impressum">
+  <article class="wrap legal">
+    <a class="back" href="#start">← Zur Startseite</a>
+    <h1>Impressum</h1>
+
+    <h2>Angaben gemäß §&nbsp;5 DDG</h2>
+    <address>
+      Bite Left UG (haftungsbeschränkt) i. G.<br>
+      c/o Postflex PFX-861-317<br>
+      Emsdettener Str. 10<br>
+      48268 Greven
+    </address>
+
+    <h2>Vertreten durch</h2>
+    <p>Clemens Goicoechea, Geschäftsführer</p>
+
+    <h2>Kontakt</h2>
+    <p>E-Mail: <span class="todo">offen: E-Mail-Adresse</span><br>
+    Weiterer Kontaktweg: <span class="todo">offen: Kontaktformular oder Telefon</span></p>
+
+    <h2>Registereintrag</h2>
+    <p>Die Gesellschaft befindet sich in Gründung. Die Eintragung in das Handelsregister ist beantragt bzw. wird beantragt.<br>
+    Registergericht: <span class="todo">offen</span> · Registernummer: <span class="todo">offen</span></p>
+
+    <h2>Umsatzsteuer-ID</h2>
+    <p>Umsatzsteuer-Identifikationsnummer gemäß §&nbsp;27a UStG: <span class="todo">offen, falls vorhanden</span></p>
+
+    <h2>Verantwortlich für den Inhalt nach §&nbsp;18 Abs. 2 MStV</h2>
+    <p>Clemens Goicoechea, Anschrift wie oben</p>
+
+    <h2>Verbraucherstreitbeilegung</h2>
+    <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+
+    <h2>Haftung für Inhalte und Links</h2>
+    <p>Wir erstellen die Inhalte dieser Seite mit Sorgfalt, können für Richtigkeit, Vollständigkeit und Aktualität aber keine Gewähr übernehmen. Für Inhalte externer Seiten, auf die wir verlinken, sind deren Betreiber verantwortlich. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar. Werden uns Rechtsverletzungen bekannt, entfernen wir die betroffenen Inhalte oder Links umgehend.</p>
+
+    <h2>Urheberrecht</h2>
+    <p>Texte, Grafiken, Logo und Produkt-Icons auf dieser Seite sind von uns erstellt. Ihre Verwendung außerhalb dieser Seite bedarf unserer Zustimmung.</p>
+  </article>
+</div>
+
+<!-- ===================== DATENSCHUTZ WEBSITE ===================== -->
+<div data-view="datenschutz">
+  <article class="wrap legal">
+    <a class="back" href="#start">← Zur Startseite</a>
+    <h1>Datenschutzerklärung für diese Website</h1>
+    <p class="small">Stand: 03.12.2026 · Für die App gilt die <a href="#datenschutz-app">Datenschutzerklärung der App</a>.</p>
+
+    <div class="box"><b>Kurz gesagt</b>
+      <ul>
+        <li>Diese Seite setzt keine Cookies und nutzt keine Analyse- oder Werbedienste.</li>
+        <li>Schriften und Bilder liegen auf unserem eigenen Server. Es werden keine Inhalte von Dritten nachgeladen.</li>
+        <li>Deine E-Mail-Adresse speichern wir nur, wenn du dich auf die Warteliste setzt und das per Link bestätigst.</li>
+      </ul>
+    </div>
+
+    <h2>1. Verantwortlicher</h2>
+    <address>
+      Bite Left UG (haftungsbeschränkt) i. G.<br>
+      vertreten durch den Geschäftsführer Clemens Goicoechea<br>
+      c/o Postflex PFX-861-317, Emsdettener Str. 10, 48268 Greven<br>
+      E-Mail: <span class="todo">offen: E-Mail-Adresse</span>
+    </address>
+    <p>Einen Datenschutzbeauftragten müssen wir nicht benennen, weil wir die gesetzlichen Schwellen nicht erreichen. Bei Fragen zum Datenschutz schreib uns an die E-Mail-Adresse oben.</p>
+
+    <h2>2. Aufruf der Website (Server-Logfiles)</h2>
+    <p>Beim Aufruf dieser Seite verarbeitet unser Hosting-Anbieter technisch notwendige Daten: IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse, übertragene Datenmenge, Browser und Betriebssystem sowie die zuvor besuchte Seite (Referrer). Ohne diese Daten kann die Seite nicht ausgeliefert und nicht gegen Angriffe geschützt werden.</p>
+    <p>Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und funktionierenden Website (Art.&nbsp;6 Abs. 1 lit. f DSGVO). Die Logfiles werden nach spätestens <span class="todo">offen: Frist des Hosters</span> Tagen gelöscht.</p>
+    <p>Hosting-Anbieter: <span class="todo">offen, Vorschlag: Firebase Hosting, Google Ireland Ltd., Gordon House, Barrow Street, Dublin 4, Irland</span>. Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung (Art.&nbsp;28 DSGVO). Soweit dabei Daten in die USA übermittelt werden können, erfolgt das auf Grundlage des EU-US Data Privacy Framework bzw. der EU-Standardvertragsklauseln.</p>
+
+    <h2>3. Cookies und lokale Speicherung</h2>
+    <p>Diese Website setzt keine Cookies und speichert nichts auf deinem Gerät. Deshalb gibt es auch kein Cookie-Banner.</p>
+
+    <h2>4. Warteliste</h2>
+    <p>Wenn du dich auf die Warteliste setzt, speichern wir deine E-Mail-Adresse, um dich einmalig über den Start der App zu informieren. Damit niemand fremde Adressen einträgt, nutzen wir das Double-Opt-in-Verfahren: Du bekommst eine Mail mit einem Bestätigungslink und stehst erst nach dem Klick auf der Liste. Zum Nachweis deiner Einwilligung speichern wir Zeitpunkt und IP-Adresse von Anmeldung und Bestätigung.</p>
+    <ul>
+      <li>Rechtsgrundlage: deine Einwilligung (Art.&nbsp;6 Abs. 1 lit. a DSGVO); für den Nachweis unser berechtigtes Interesse (Art.&nbsp;6 Abs. 1 lit. f DSGVO).</li>
+      <li>Widerruf: jederzeit, über den Abmeldelink in jeder Mail oder per E-Mail an uns. Die Rechtmäßigkeit der bis dahin erfolgten Verarbeitung bleibt davon unberührt.</li>
+      <li>Speicherdauer: bis zu deinem Widerruf, spätestens drei Monate nach dem Start der App. Nicht bestätigte Anmeldungen löschen wir nach 30 Tagen.</li>
+      <li>Versanddienstleister: <span class="todo">offen: Anbieter, Sitz, Auftragsverarbeitung</span></li>
+    </ul>
+
+    <h2>5. Kontakt per E-Mail</h2>
+    <p>Wenn du uns schreibst, verarbeiten wir deine Adresse und deine Nachricht, um dein Anliegen zu beantworten (Art.&nbsp;6 Abs. 1 lit. b DSGVO, sonst lit. f DSGVO). Wir löschen die Daten, sobald sie nicht mehr gebraucht werden, sofern keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+
+    <h2>6. Links zu anderen Seiten</h2>
+    <p>Links auf andere Seiten, zum Beispiel später zu Google Play oder dem App Store, öffnen die Seite des jeweiligen Anbieters. Für die Datenverarbeitung dort ist dieser Anbieter verantwortlich.</p>
+
+    <h2>7. Deine Rechte</h2>
+    <p>Du hast das Recht auf Auskunft (Art.&nbsp;15 DSGVO), Berichtigung (Art.&nbsp;16), Löschung (Art.&nbsp;17), Einschränkung der Verarbeitung (Art.&nbsp;18), Datenübertragbarkeit (Art.&nbsp;20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art.&nbsp;21). Eine Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen. Schreib uns dazu einfach.</p>
+    <p>Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Behörde deines Wohnorts oder der für unseren Sitz zuständigen Behörde.</p>
+
+    <h2>8. Änderungen</h2>
+    <p>Wir passen diese Erklärung an, wenn sich die Website oder die Rechtslage ändert. Es gilt die jeweils hier veröffentlichte Fassung.</p>
+  </article>
+</div>
+
+<!-- ===================== DATENSCHUTZ APP ===================== -->
+<div data-view="datenschutz-app">
+  <article class="wrap legal">
+    <a class="back" href="#start">← Zur Startseite</a>
+    <h1>Datenschutzerklärung der App Bite Left</h1>
+    <p class="small">Stand: 03.12.2026 · Gilt für die App Bite Left auf Android, iOS und im Browser.</p>
+
+    <div class="box"><b>Kurz gesagt</b>
+      <ul>
+        <li>Bite Left hat keine Werbe- oder Tracking-Tools.</li>
+        <li>Fotos von Kassenbons bleiben auf deinem Handy. An unseren Server gehen nur die Artikelzeilen als Text.</li>
+        <li>Deine Liste und dein Vorrat liegen auf Servern in der EU und sind nur für die Mitglieder deines Haushalts sichtbar.</li>
+        <li>Du kannst deine Daten jederzeit in der App exportieren und dein Konto löschen.</li>
+      </ul>
+    </div>
+
+    <h2>1. Verantwortlicher</h2>
+    <address>
+      Bite Left UG (haftungsbeschränkt) i. G.<br>
+      vertreten durch den Geschäftsführer Clemens Goicoechea<br>
+      c/o Postflex PFX-861-317, Emsdettener Str. 10, 48268 Greven<br>
+      E-Mail: <span class="todo">offen: E-Mail-Adresse</span>
+    </address>
+
+    <h2>2. Konto</h2>
+    <p>Zum Anmelden nutzt Bite Left Firebase Authentication von Google. Du meldest dich mit deinem Google-Konto oder per Anmeldelink an deine E-Mail-Adresse an. Gespeichert werden deine E-Mail-Adresse, eine Nutzerkennung und, bei Anmeldung mit Google, dein Name und dein Profilbild. Zweck: Du kommst auf allen Geräten an deine Daten, und dein Haushalt kann sie teilen.</p>
+    <p>Rechtsgrundlage: Erfüllung des Nutzungsvertrags (Art.&nbsp;6 Abs. 1 lit. b DSGVO).</p>
+
+    <h2>3. Liste, Vorrat und Kassenbons</h2>
+    <p>Was du in der App einträgst, speichert Bite Left in Google Cloud Firestore mit Rechenzentren in der EU:</p>
+    <ul>
+      <li>Einkaufsliste und Vorrat mit geschätzten Ablaufdaten und Lagerorten</li>
+      <li>eingelesene Kassenbons (Artikel, Mengen, Preise, Datum, Geschäft), daraus deine Ausgaben- und Spar-Statistik</li>
+      <li>Einstellungen, zum Beispiel Unterlisten, Lagerorte und Lieblingsrezepte</li>
+      <li>die Mitglieder deines Haushalts (Name, E-Mail-Adresse und wann jemand zuletzt in der App war, damit ihr seht, wer dabei ist)</li>
+    </ul>
+    <p>Sehen können diese Daten nur die Mitglieder deines Haushalts. Rechtsgrundlage: Art.&nbsp;6 Abs. 1 lit. b DSGVO.</p>
+
+    <h2>4. Kassenbon einlesen</h2>
+    <p>Das Foto wird auf deinem Handy gelesen und nicht hochgeladen. Die Texterkennung (Tesseract) wird dafür beim ersten Mal von cdn.jsdelivr.net geladen; dabei wird technisch bedingt deine IP-Adresse an diesen Dienst übertragen.</p>
+    <p>Danach schickt die App nur die Artikelzeilen als Text an unsere Server-Funktion in Frankfurt am Main. Kopf-, Zahlungs- und Kartenzeilen werden vorher auf deinem Handy entfernt. Die Server-Funktion lässt die Zeilen von einer KI prüfen, damit Produktnamen und Mengen stimmen: Claude von Anthropic PBC, 548 Market Street, San Francisco, CA 94104, USA. Anthropic erhält dabei nur diese Textzeilen, keine Namen, E-Mail-Adressen, Konten oder Fotos, und verwendet sie nach eigenen Angaben nicht zum Training seiner Modelle.</p>
+    <p>Rechtsgrundlage: Art.&nbsp;6 Abs. 1 lit. b DSGVO. Die Übermittlung in die USA erfolgt auf Grundlage der EU-Standardvertragsklauseln (Art.&nbsp;46 DSGVO).</p>
+
+    <h2>5. Vorrat per Sprache</h2>
+    <p>Die Spracherkennung übernimmt dein Handy oder Browser (bei Android in der Regel Google, beim iPhone Apple) nach deren eigenen Datenschutzbestimmungen. Bite Left erhält nur den erkannten Text. Dieser wird wie beim Kassenbon über unsere Server-Funktion von der KI ausgewertet, damit „Milch ist leer, noch vier Eier“ den richtigen Produkten zugeordnet wird.</p>
+
+    <h2>6. Barcode scannen</h2>
+    <p>Das Kamerabild bleibt auf deinem Handy. Um den Produktnamen zu finden, schickt die App nur die Barcode-Nummer an Open Food Facts (Frankreich) bzw. die Schwesterprojekte Open Beauty Facts und Open Products Facts. Dabei wird technisch bedingt deine IP-Adresse übertragen.</p>
+
+    <h2>7. Was beim Öffnen der App geladen wird</h2>
+    <p>Beim Start lädt die App Programmteile von Firebase und Schriften von Google Fonts (Google Ireland Ltd.). Dabei wird technisch bedingt deine IP-Adresse an Google übertragen. Rechtsgrundlage: Art.&nbsp;6 Abs. 1 lit. f DSGVO; unser Interesse ist ein zuverlässiger Betrieb der App.</p>
+
+    <h2>8. Auf deinem Gerät</h2>
+    <p>Die App speichert Einstellungen und eine Offline-Kopie deiner Daten im Speicher deines Geräts bzw. Browsers. Es gibt keine Werbe- oder Tracking-Cookies. Erinnerungen an ablaufende Produkte erzeugt dein Handy selbst. Die Kamera nutzt die App nur, wenn du einen Bon oder Barcode scannst, das Mikrofon nur bei der Spracheingabe.</p>
+
+    <h2>9. Teilen und Einladen</h2>
+    <p>Wenn du die Liste teilst oder jemanden in deinen Haushalt einlädst, öffnet die App das Teilen-Menü deines Handys, zum Beispiel WhatsApp, mit dem Text. Gesendet wird nur, was du dort selbst abschickst. Einladungslinks laufen nach kurzer Zeit ab.</p>
+
+    <h2>10. Premium-Abo</h2>
+    <p>Ein optionales Premium-Abo wird über Google Play bzw. den App Store abgerechnet. Zahlungsdaten erhält nur der jeweilige Store, wir erfahren lediglich, ob ein Abo aktiv ist. Rechtsgrundlage: Art.&nbsp;6 Abs. 1 lit. b DSGVO; für Rechnungsdaten gelten die gesetzlichen Aufbewahrungsfristen (Art.&nbsp;6 Abs. 1 lit. c DSGVO). <span class="todo">vor Einführung des Abos prüfen</span></p>
+
+    <h2>11. Empfänger und Auftragsverarbeiter</h2>
+    <ul>
+      <li>Google Ireland Ltd., Dublin (Firebase Authentication, Cloud Firestore, Cloud Functions, Hosting), Auftragsverarbeitung nach Art.&nbsp;28 DSGVO; Daten liegen in der EU, eine Übermittlung in die USA ist durch das EU-US Data Privacy Framework und Standardvertragsklauseln abgesichert.</li>
+      <li>Anthropic PBC, USA (Prüfung von Bon- und Spracheingabe-Text, siehe Nr. 4 und 5).</li>
+      <li>Open Food Facts, Frankreich (nur Barcode-Nummer, siehe Nr. 6).</li>
+    </ul>
+    <p>Wir verkaufen keine Daten und geben sie nicht zu Werbezwecken weiter.</p>
+
+    <h2>12. Wie lange</h2>
+    <p>Deine Daten bleiben gespeichert, solange du dein Konto hast. Löschst du dein Konto, werden Konto und Daten sofort gelöscht; in Sicherungskopien des Anbieters können Reste noch bis zu einige Wochen vorhanden sein. Wie du dein Konto löschst, steht unter <a href="#konto-loeschen">Konto löschen</a>.</p>
+
+    <h2>13. Kinder</h2>
+    <p>Bite Left richtet sich an Erwachsene. Ein eigenes Konto sollte erst ab 16 Jahren angelegt werden.</p>
+
+    <h2>14. Deine Rechte</h2>
+    <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit (in der App unter „Daten exportieren“) und Widerspruch (Art.&nbsp;15 bis 21 DSGVO). Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Schreib uns dazu an die E-Mail-Adresse oben.</p>
+
+    <h2>15. Änderungen</h2>
+    <p>Kommen neue Funktionen hinzu, passen wir diese Erklärung an. Über wesentliche Änderungen informieren wir dich in der App.</p>
+  </article>
+</div>
+
+<!-- ===================== KONTO LÖSCHEN ===================== -->
+<div data-view="konto-loeschen">
+  <article class="wrap legal">
+    <a class="back" href="#start">← Zur Startseite</a>
+    <h1>Konto und Daten löschen</h1>
+    <p>So löschst du dein Konto bei der App Bite Left der Bite Left UG (haftungsbeschränkt) i. G.</p>
+
+    <h2>In der App (sofort)</h2>
+    <ol>
+      <li>Öffne Bite Left und tippe auf das Menü bzw. die Einstellungen.</li>
+      <li>Wähle „Konto &amp; Haushalt“.</li>
+      <li>Tippe auf „Konto löschen“ und bestätige mit „Endgültig löschen“.</li>
+    </ol>
+    <p class="small">Tipp: Vorher „Daten exportieren“, wenn du eine Kopie behalten möchtest.</p>
+
+    <h2>Ohne App</h2>
+    <p>Du kommst nicht mehr in die App? Schreib uns von der E-Mail-Adresse deines Kontos an <span class="todo">offen: E-Mail-Adresse</span> mit dem Betreff „Konto löschen“. Wir löschen dein Konto innerhalb von 30 Tagen und bestätigen es dir.</p>
+
+    <h2>Was gelöscht wird</h2>
+    <ul>
+      <li>Dein Konto mit E-Mail-Adresse, Name und Profilbild.</li>
+      <li>Wenn du allein in deinem Haushalt bist: deine Einkaufsliste, dein Vorrat, alle Kassenbons, Statistiken und Einstellungen.</li>
+      <li>Wenn ihr zu mehreren seid: deine Mitgliedschaft. Die gemeinsame Liste bleibt für die anderen Mitglieder erhalten.</li>
+      <li>Die Offline-Kopie auf deinem Gerät.</li>
+    </ul>
+
+    <h2>Was bleibt</h2>
+    <p>Reste in Sicherungskopien unseres Anbieters werden automatisch nach einigen Wochen überschrieben. Hattest du ein Premium-Abo, bewahren wir Rechnungsdaten so lange auf, wie das Gesetz es verlangt (bis zu 10 Jahre). Ein laufendes Abo kündigst du in Google Play bzw. im App Store.</p>
+  </article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#start" aria-label="Bite Left, zur Startseite">{{logo}}</a>
+      <p style="margin-top:12px">Weniger wegwerfen, mehr übrig.<br>© 2026 Bite Left UG (haftungsbeschränkt) i. G.</p>
+    </div>
+    <nav aria-label="Rechtliches">
+      <a href="#impressum">Impressum</a>
+      <a href="#datenschutz">Datenschutz</a>
+      <a href="#datenschutz-app">Datenschutz der App</a>
+      <a href="#konto-loeschen">Konto löschen</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+{
+  const views = [...document.querySelectorAll('[data-view]')];
+  const names = views.map(v => v.dataset.view);
+  let pending = null;
+  const show = () => {
+    const h = location.hash.slice(1);
+    const name = names.includes(h) ? h : 'start';
+    views.forEach(v => v.classList.toggle('on', v.dataset.view === name));
+    const t = pending || (names.includes(h) || !h ? null : h);
+    pending = null;
+    if (t && document.getElementById(t)) document.getElementById(t).scrollIntoView();
+    else if (name !== 'start' || !h || h === 'start') window.scrollTo({ top: 0, behavior: "instant" });
+    document.title = name === 'start' ? 'Bite Left' : document.querySelector('[data-view="' + name + '"] h1').textContent + ' · Bite Left';
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-go]');
+    if (!a) return;
+    e.preventDefault();
+    const id = a.dataset.go;
+    if (location.hash === '#start' || !location.hash) { document.getElementById(id).scrollIntoView(); }
+    else { pending = id; location.hash = 'start'; }
+  });
+  window.addEventListener('hashchange', show);
+  show();
+
+  const todos = document.querySelectorAll('#todoList li').length;
+  document.getElementById('todoCount').textContent = todos;
+
+  const form = document.getElementById('waitForm'), msg = document.getElementById('formMsg');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const mail = document.getElementById('mail').value.trim();
+    const say = (t, cls) => { msg.textContent = t; msg.className = 'msg on ' + cls; };
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return say('Bitte gib eine gültige E-Mail-Adresse ein.', 'err');
+    if (!document.getElementById('consent').checked) return say('Bitte setz den Haken, damit wir dir schreiben dürfen.', 'err');
+    say('Vorschau: Die Warteliste ist noch nicht angeschlossen. Es wurde nichts gespeichert und keine Mail verschickt.', 'ok');
+  });
+}
+</script>
+</body>
+</html>
