@@ -2,20 +2,19 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{csp}}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Bite Left</title>
 <link rel="icon" href="data:image/svg+xml;base64,{{favicon}}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- VORSCHAU: vor dem Livegang Figtree lokal einbinden (keine Verbindung zu Google Fonts) -->
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE  locker, mit Humor, per du; Rechtstexte ruhig und sachlich
    IDEA   der Kassenbon: Seiten wie Bon-Papier mit Zackenkante, Biss links oben
    PICTURE Handy mit „Mein Vorrat", ein Bon wird gerade eingelesen
    COLOUR wie die App: helles Grau-Grün #f1f4ef, weiße Karten, Grün #2c6a4c nur als Akzent (Buttons, Logo), Hellgrün #dcebe2; kein Gelb, keine großen dunkelgrünen Flächen
    TYPE   wie die App: Bricolage Grotesque 800 für Titel, Figtree für Text; LAYOUT Bänder volle Breite, Inhalt max. 1140px */
+@font-face{font-family:"Bricolage Grotesque";font-weight:600 800;font-display:swap;src:url(data:font/woff2;base64,{{font:bricolage-grotesque}}) format("woff2")}
+@font-face{font-family:Figtree;font-weight:400 800;font-display:swap;src:url(data:font/woff2;base64,{{font:figtree}}) format("woff2")}
 :root{color-scheme:light dark;
   --brand:light-dark(#2c6a4c,#6fc39a);--brand-d:light-dark(#1f4d37,#8fd3b0);--brand-fg:light-dark(#ffffff,#0d1d15);--ink0:#18221d;--logo:light-dark(#2c6a4c,#6fc39a);
   --bg:light-dark(#f1f4ef,#111714);--paper:light-dark(#ffffff,#1a221e);--ink:light-dark(#18221d,#e6ede8);
@@ -28,6 +27,7 @@
 html{scroll-padding-top:80px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 a{color:var(--accent)}
+b{font-weight:800}
 h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
 h1{font-size:clamp(36px,5.4vw,56px);font-weight:800;letter-spacing:-.02em}
 h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.01em}
@@ -150,7 +150,7 @@ form .btn{background:var(--brand);color:var(--brand-fg)}form .btn:hover{backgrou
 /* Fuß */
 footer{background:var(--paper);color:var(--muted);border-top:1px solid var(--line);padding:40px 0 48px;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:flex-start}
-
+footer p{margin-top:12px}
 footer nav{margin:0}footer nav a{color:var(--ink);font-weight:400;padding:10px 8px}
 footer nav a:hover{background:var(--bg)}
 
@@ -177,13 +177,12 @@ footer nav a:hover{background:var(--bg)}
   <div class="wrap">
     <span><b>Interne Vorschau</b> für Clemens &amp; Dome. Nicht öffentlich, für Suchmaschinen gesperrt.</span>
     <details>
-      <summary>Offene Punkte vor dem Livegang (<span id="todoCount">8</span>)</summary>
+      <summary>Offene Punkte vor dem Livegang (<span id="todoCount">7</span>)</summary>
       <ul id="todoList">
         <li>Kontakt-E-Mail festlegen (z. B. hallo@biteleft.de) und einrichten</li>
         <li>Zweiten schnellen Kontaktweg festlegen (Kontaktformular oder Telefon)</li>
         <li>Anbieter für die Warteliste wählen (Double-Opt-in-Mails) und anschließen</li>
         <li>Hosting für biteleft.de festlegen (Vorschlag: Firebase Hosting, Frankfurt/EU)</li>
-        <li>Schrift Figtree lokal einbinden (in der Vorschau noch über Google Fonts)</li>
         <li>Nach der Eintragung der UG: „i. G.“ streichen, HRB-Nummer und Registergericht ergänzen, ggf. USt-IdNr.</li>
         <li>Store-Links ergänzen, sobald die App in den Stores ist</li>
         <li>Rechtstexte gegen Generator (z. B. eRecht24) abgleichen oder anwaltlich prüfen lassen</li>
@@ -539,7 +538,7 @@ footer nav a:hover{background:var(--bg)}
   <div class="wrap">
     <div>
       <a class="brand" href="#start" aria-label="Bite Left, zur Startseite">{{logo}}</a>
-      <p style="margin-top:12px">Weniger wegwerfen, mehr übrig.<br>© 2026 Bite Left UG (haftungsbeschränkt) i. G.</p>
+      <p>Weniger wegwerfen, mehr übrig.<br>© 2026 Bite Left UG (haftungsbeschränkt) i. G.</p>
     </div>
     <nav aria-label="Rechtliches">
       <a href="#impressum">Impressum</a>
